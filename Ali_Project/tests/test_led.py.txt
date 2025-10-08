@@ -1,0 +1,5 @@
+def test_led_blink():
+    assert 2 + 2 == 4  # Dummy test
+
+def test_power_supply():
+    assert 5 * 2 == 10

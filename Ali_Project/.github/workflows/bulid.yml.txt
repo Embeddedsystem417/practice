@@ -1,0 +1,36 @@
+name: Ali Project CI/CD
+
+on:
+  push:
+    paths:
+      - 'Ali_Project/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y make g++ python3 python3-pip
+        pip3 install pytest
+
+    - name: Build firmware
+      run: |
+        cd Ali_Project/firmware
+        make clean
+        make all
+
+    - name: Run Python tests
+      run: |
+        pytest Ali_Project/tests --maxfail=1 --disable-warnings -q
+
+    - name: Upload build artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: Ali_Firmware
+        path: Ali_Project/firmware/build/
